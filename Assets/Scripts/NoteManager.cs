@@ -20,8 +20,8 @@ public class NoteManager : MonoBehaviour
 {
     public GameObject notePrefab;
     public Transform laneStart;      // 시작(오른쪽)
-    public Transform laneEnd;        // 히트라인 위치(왼쪽 세로선)
-    public float travelTime = 6.0f;  // ← 더 길게/천천히 보이게 (예: 6~7 추천)
+    public Transform laneEnd;        // 히트라인 위치
+    public float travelTime = 6.0f;
     public MusicClock clock;
 
     public Countdown countdown;
@@ -59,23 +59,19 @@ public class NoteManager : MonoBehaviour
 
         float songTime = clock.SongTime;
 
-        // 화면에 '보이는' 노트 수가 maxVisibleNotes 이상이면 스폰 중단
         if (GetVisibleNoteCount(songTime) >= maxVisibleNotes)
             return;
 
-        // 노트 생성 루프
         while (spawnIndex < chart.notes.Count)
         {
             var n = chart.notes[spawnIndex];
             float hitTime = chart.offset + n.beat * beatToSec;
 
-            // 스폰 타이밍: 히트에 딱 맞게 도착하도록 travelTime 이전에 생성
             if (hitTime - travelTime <= songTime)
             {
                 SpawnNote(n.poseId, hitTime);
                 spawnIndex++;
 
-                // 스폰하고 나서도 '보이는 노트'가 2개 넘으면 멈춤
                 if (GetVisibleNoteCount(songTime) >= maxVisibleNotes)
                     break;
             }
@@ -89,7 +85,7 @@ public class NoteManager : MonoBehaviour
         int count = 0;
         foreach (var n in notes)
         {
-            // appearLeadTime 안에 진입한 노트만 '보인다고' 간주
+            // appearLeadTime 안에 진입한 노트만 보인다고 간주
             if (n.HitTime - now <= n.appearLeadTime)
                 count++;
         }

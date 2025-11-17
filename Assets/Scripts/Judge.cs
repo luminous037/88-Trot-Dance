@@ -30,7 +30,6 @@ public class Judge : MonoBehaviour
 
     void JudgeHit()
     {
-        // ⚠️ 변경: Deprecated API -> 신 API
         var notes = Object.FindObjectsByType<NoteObject>(FindObjectsSortMode.None);
         if (notes == null || notes.Length == 0) return;
 
@@ -76,7 +75,6 @@ public class Judge : MonoBehaviour
 
     void AutoMiss()
     {
-        // ⚠️ 변경: Deprecated API -> 신 API
         var notes = Object.FindObjectsByType<NoteObject>(FindObjectsSortMode.None);
         if (notes == null || notes.Length == 0) return;
 

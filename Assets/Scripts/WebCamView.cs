@@ -3,8 +3,8 @@ using UnityEngine.UI;
 
 public class WebcamView : MonoBehaviour
 {
-    public RawImage targetImage;   // 카메라 화면을 띄울 UI
-    public bool useFrontCamera = true;  // 노트북이면 보통 0번이 전면
+    public RawImage targetImage;
+    public bool useFrontCamera = true;
 
     private WebCamTexture webcamTexture;
 
@@ -22,7 +22,6 @@ public class WebcamView : MonoBehaviour
             return;
         }
 
-        // 맥북/노트북이면 보통 0번이 내 쪽 카메라
         int index = 0;
         if (!useFrontCamera && devices.Length > 1)
         {
@@ -35,7 +34,6 @@ public class WebcamView : MonoBehaviour
         targetImage.texture = webcamTexture;
         targetImage.material.mainTexture = webcamTexture;
 
-        // 좌우 반전(거울 모드) 하고 싶으면
         targetImage.rectTransform.localScale = new Vector3(-1, 1, 1);
 
         webcamTexture.Play();
