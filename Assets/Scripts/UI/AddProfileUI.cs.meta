@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 8acf776d7c456d245b8a1ee944c66d4a
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - contentParent: {instanceID: 0}
+  - selectedImage: {instanceID: 0}
+  - nameInputField: {instanceID: 0}
+  - addButton: {instanceID: 0}
+  - photoButtonPrefab: {fileID: 6528281595435647811, guid: 953a88af00625514e92c3315cf7693cb, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
