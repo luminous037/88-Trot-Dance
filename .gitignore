@@ -17,4 +17,4 @@ MemoryCaptures/
 *.user
 *.booroj
 .vs/
-.plastic/
+.plastic/*.slnx
