@@ -985,18 +985,11 @@ MonoBehaviour:
   camWidth: 1280
   camHeight: 720
   camFPS: 30
-  yUpMeansSmaller: 0
-  ignoreScore: 1
-  rightUpBiasPx: 11
-  leftUpBiasPx: 8
-  rightSimScalePx: 50
-  leftSimScalePx: 50
-  rightVisMin: 0.5
-  leftVisMin: 0.5
-  smoothN: 5
-  raiseExtraPx: 5
-  lowerExtraPx: 3
+  smoothN: 7
+  upThresh: 0.75
+  downThresh: 0.3
   hud: {fileID: 475091097}
+  mirrorHands: 0
 --- !u!1 &1754546068
 GameObject:
   m_ObjectHideFlags: 0
