@@ -11,51 +11,42 @@ public class Judge : MonoBehaviour
     public float goodWindow    = 0.2f;
     public float judgeWindow   = 0.3f;
 
-    [Header("Judge UI")]
-    // 캔버스 안에 있는 Image 컴포넌트 (예: JudgeImage 오브젝트)
-    public Image judgeImage;
-    public Sprite perfectSprite;
-    public Sprite goodSprite;
-    public Sprite missSprite;
+    [Header("Judge UI Objects")]
+    // ⚠️ 변경: 스프라이트 교체 방식 -> 각각 별도의 GameObject 연결
+    // Inspector에서 Perfect, Good, Miss에 해당하는 UI 오브젝트를 각각 연결해주세요.
+    public GameObject perfectObject;
+    public GameObject goodObject;
+    public GameObject missObject;
+    
     public float showDuration = 0.5f;
     private float showTimer = 0f;
-    // public TextMeshProUGUI judgeText;
-    // public float textShowTime = 0.5f;
-    // private float textTimer = 0f;
-    public Animator judgeAnimator;
 
-    // 시작 기준값 저장용
-    private Vector2 _originAnchoredPos;
-    private Color _originColor;
+    // 현재 화면에 떠 있는 판정 오브젝트를 기억하기 위한 변수
+    private GameObject currentActiveObject;
 
     void Start()
-        {
-            if (judgeImage != null)
-        {
-            // 시작할 때 기준 위치/색 저장
-            _originAnchoredPos = judgeImage.rectTransform.anchoredPosition;
-            _originColor = judgeImage.color;
-            HideJudgeImage();
-        }
-        }
+    {
+        // 시작할 때 모든 판정 이미지 숨기기
+        HideAllJudgeObjects();
+    }
+
     void Update()
     {
         if (countdown == null || !countdown.IsStarted)
             return;
 
+        // 테스트용 (스페이스바)
         if (Input.GetKeyDown(KeyCode.Space))
         {
             JudgeHit();
         }
 
         AutoMiss();
-        UpdateJudgeImageTimer();
-        // UpdateJudgeText();
+        UpdateJudgeTimer();
     }
 
     void JudgeHit()
     {
-        // ⚠️ 변경: Deprecated API -> 신 API
         var notes = Object.FindObjectsByType<NoteObject>(FindObjectsSortMode.None);
         if (notes == null || notes.Length == 0) return;
 
@@ -82,29 +73,25 @@ public class Judge : MonoBehaviour
         if (bestDiff <= perfectWindow)
         {
             Debug.Log($"PERFECT ({bestDiff:0.000}s)");
-            //ShowText("PERFECT");
-            ShowJudgeImage("perfect");
+            ShowJudgeObject("perfect");
             Destroy(target.gameObject);
         }
         else if (bestDiff <= goodWindow)
         {
             Debug.Log($"GOOD ({bestDiff:0.000}s)");
-            //ShowText("GOOD");
-            ShowJudgeImage("good");
+            ShowJudgeObject("good");
             Destroy(target.gameObject);
         }
         else
         {
             Debug.Log($"MISS (bad timing, {bestDiff:0.000}s)");
-            //ShowText("MISS");
-            ShowJudgeImage("miss");
+            ShowJudgeObject("miss");
             Destroy(target.gameObject);
         }
     }
 
     void AutoMiss()
     {
-        // ⚠️ 변경: Deprecated API -> 신 API
         var notes = Object.FindObjectsByType<NoteObject>(FindObjectsSortMode.None);
         if (notes == null || notes.Length == 0) return;
 
@@ -116,100 +103,76 @@ public class Judge : MonoBehaviour
             if (diff > judgeWindow)
             {
                 Debug.Log($"MISS (no input, +{diff:0.000}s late)");
-                //ShowText("MISS");
-                ShowJudgeImage("miss");
+                ShowJudgeObject("miss");
                 Destroy(n.gameObject);
             }
         }
     }
 
-    // void ShowText(string msg)
-    // {
-    //     if (judgeText == null) return;
-    //     judgeText.text = msg;
-    //     textTimer = textShowTime;
-    // }
-
-    // void UpdateJudgeText()
-    // {
-    //     if (judgeText == null) return;
-    //     if (textTimer > 0f)
-    //     {
-    //         textTimer -= Time.deltaTime;
-    //         if (textTimer <= 0f)
-    //         {
-    //             judgeText.text = "";
-    //         }
-    //     }
-    // }
-    // 타입별로 알맞은 스프라이트를 보여주기
-        void ShowJudgeImage(string type)
+    // ⚠️ 변경: 이미지를 교체하는 대신 해당하는 오브젝트를 켜줍니다.
+    void ShowJudgeObject(string type)
     {
-        if (judgeImage == null) return;
+        // 1. 먼저 떠있는게 있다면 끄기
+        HideAllJudgeObjects();
 
-        // 1) 스프라이트 선택
+        GameObject target = null;
+        string animStateName = "";
+
+        // 2. 타입에 따라 켤 오브젝트와 실행할 애니메이션 이름 결정
         switch (type)
         {
             case "perfect":
-                judgeImage.sprite = perfectSprite;
+                target = perfectObject;
+                animStateName = "PerfectPop";
                 break;
             case "good":
-                judgeImage.sprite = goodSprite;
+                target = goodObject;
+                animStateName = "GoodPop";
                 break;
             case "miss":
-                judgeImage.sprite = missSprite;
+                target = missObject;
+                animStateName = "MissDown";
                 break;
         }
 
-        // 2) 항상 같은 위치/색에서 시작하도록 강제 리셋
-        RectTransform rt = judgeImage.rectTransform;
-        rt.anchoredPosition = _originAnchoredPos;
-
-        Color c = _originColor;
-        c.a = 1f;                 // 완전 불투명에서 시작
-        judgeImage.color = c;
-
-        judgeImage.enabled = true;
-        showTimer = showDuration;
-
-        // 3) 애니메이션을 “0초부터 강제로 다시 재생”
-        if (judgeAnimator != null)
+        if (target != null)
         {
-            string stateName = "";
+            // 오브젝트 활성화
+            target.SetActive(true);
+            currentActiveObject = target;
+            showTimer = showDuration;
 
-            switch (type)
+            // 3. 애니메이션 재생
+            // 각 오브젝트(Perfect/Good/Miss)에 Animator 컴포넌트가 붙어있다면 해당 애니메이션 실행
+            Animator anim = target.GetComponent<Animator>();
+            if (anim != null)
             {
-                case "perfect": stateName = "PerfectPop"; break;
-                case "good":    stateName = "GoodPop";    break;
-                case "miss":    stateName = "MissDown";   break;
-            }
-
-            if (!string.IsNullOrEmpty(stateName))
-            {
-                // ★ 이게 포인트: 이전 상태랑 안 섞고, 그냥 이 클립 0초부터!
-                judgeAnimator.Play(stateName, -1, 0f);
+                // 애니메이션을 0초(처음)부터 강제로 다시 재생
+                anim.Play(animStateName, -1, 0f);
             }
         }
     }
 
-
-    void UpdateJudgeImageTimer()
+    void UpdateJudgeTimer()
     {
-        if (!judgeImage || !judgeImage.enabled) return;
-
-        if (showTimer > 0f)
+        // 타이머가 돌고 있고, 현재 켜진 오브젝트가 있다면 시간 감소
+        if (showTimer > 0f && currentActiveObject != null)
         {
             showTimer -= Time.deltaTime;
             if (showTimer <= 0f)
             {
-                HideJudgeImage();
+                HideAllJudgeObjects();
             }
         }
     }
 
-    void HideJudgeImage()
+    void HideAllJudgeObjects()
     {
-        if (judgeImage != null)
-            judgeImage.enabled = false;
+        // 모든 참조된 오브젝트 비활성화
+        if (perfectObject != null) perfectObject.SetActive(false);
+        if (goodObject != null) goodObject.SetActive(false);
+        if (missObject != null) missObject.SetActive(false);
+        
+        currentActiveObject = null;
     }
 }
