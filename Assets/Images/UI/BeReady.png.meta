@@ -1,10 +1,16 @@
 fileFormatVersion: 2
-guid: 7e6cdd3d8de344988b5565dc6fb3764e
+guid: 0874fe52bec1640aa8c442fb9649bd0e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1334226266529359950
-    second: BeReadyText_0
+      213: 8977916334072180885
+    second: BeReady_0
+  - first:
+      213: 8170952556139791128
+    second: BeReady_1
+  - first:
+      213: 5804872041944081639
+    second: BeReady_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +106,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: BeReadyText_0
+      name: BeReady_0
       rect:
         serializedVersion: 2
-        x: 3
-        y: 12
-        width: 481
-        height: 101
+        x: 1
+        y: 96
+        width: 733
+        height: 251
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +121,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2b795859740eb7de0800000000000000
-      internalID: -1334226266529359950
+      spriteID: 590bc8bb657f79c70800000000000000
+      internalID: 8977916334072180885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BeReady_1
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 97
+        width: 490
+        height: 243
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8134849ee0e056170800000000000000
+      internalID: 8170952556139791128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BeReady_2
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 91
+        width: 89
+        height: 244
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e46caadd5c0f8050800000000000000
+      internalID: 5804872041944081639
       vertices: []
       indices: 
       edges: []
@@ -135,7 +185,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      BeReadyText_0: -1334226266529359950
+      BeReady_0: 8977916334072180885
+      BeReady_1: 8170952556139791128
+      BeReady_2: 5804872041944081639
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
