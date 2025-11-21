@@ -19,6 +19,10 @@ public class NoteChart
 public class NoteManager : MonoBehaviour
 {
     public GameObject notePrefab;
+
+    // ✅ 노트가 매달릴 부모(캔버스 안의 빈 오브젝트)
+    public Transform noteParent;
+
     public Transform laneStart;      // 시작(오른쪽)
     public Transform laneEnd;        // 히트라인 위치(왼쪽 세로선)
     public float travelTime = 6.0f;  // ← 더 길게/천천히 보이게 (예: 6~7 추천)
@@ -29,7 +33,6 @@ public class NoteManager : MonoBehaviour
     [Header("화면 동시표시 제한")]
     [Range(1, 4)]
     public int maxVisibleNotes = 2;  // 화면에 보이는 노트 최대 개수
-
 
     private bool hasStarted = false;
     private NoteChart chart;
@@ -84,6 +87,7 @@ public class NoteManager : MonoBehaviour
         }
     }
 
+    // ✅ 이 함수가 빠져서 CS0103 에러가 난 거야
     int GetVisibleNoteCount(float now)
     {
         var notes = Object.FindObjectsByType<NoteObject>(FindObjectsSortMode.None);
@@ -105,10 +109,40 @@ public class NoteManager : MonoBehaviour
             return;
         }
 
-        GameObject obj = Instantiate(notePrefab, laneStart.position, Quaternion.identity);
-        var note = obj.GetComponent<NoteObject>();
-        if (note == null) { Debug.LogError("notePrefab에 NoteObject 없음"); return; }
+        // ✅ noteParent가 있으면 그 아래에 생성 → Canvas 안으로 들어감
+        GameObject obj;
+        if (noteParent != null)
+        {
+            obj = Instantiate(notePrefab, noteParent);
 
+            // UI(RectTransform)끼리라면 anchoredPosition 맞추기
+            RectTransform rt      = obj.GetComponent<RectTransform>();
+            RectTransform startRT = laneStart.GetComponent<RectTransform>();
+
+            if (rt != null && startRT != null)
+            {
+                rt.anchoredPosition = startRT.anchoredPosition;
+            }
+            else
+            {
+                // 혹시 RectTransform이 아니면 그냥 월드 좌표 사용
+                obj.transform.position = laneStart.position;
+            }
+        }
+        else
+        {
+            // 부모를 안 넣었으면 원래처럼 그냥 월드에 생성
+            obj = Instantiate(notePrefab, laneStart.position, Quaternion.identity);
+        }
+
+        var note = obj.GetComponent<NoteObject>();
+        if (note == null)
+        {
+            Debug.LogError("notePrefab에 NoteObject 없음");
+            return;
+        }
+
+        // 이동 계산은 여전히 월드 좌표 기준
         note.Init(laneStart.position, laneEnd.position, hitTime, travelTime, clock, poseId);
     }
 }

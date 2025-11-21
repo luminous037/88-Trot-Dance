@@ -34,9 +34,8 @@ public class WebcamView : MonoBehaviour
 
         webcamTexture = new WebCamTexture(devices[index].name, 1280, 720, 30);
         targetImage.texture = webcamTexture;
-        targetImage.material.mainTexture = webcamTexture;
-
-        // 좌우 반전(거울 모드) 하고 싶으면
+        targetImage.material = null;  
+        // 좌우 반전(거울 모드) 
         targetImage.rectTransform.localScale = new Vector3(-1, 1, 1);
 
         webcamTexture.Play();
