@@ -1,2 +1,19 @@
 fileFormatVersion: 2
 guid: cd4b131f716c44d5c82bd0a6ffabb4d0
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - clock: {instanceID: 0}
+  - overlay: {instanceID: 0}
+  - countdownImage: {instanceID: 0}
+  - readySprite: {instanceID: 0}
+  - threeSprite: {instanceID: 0}
+  - twoSprite: {instanceID: 0}
+  - oneSprite: {instanceID: 0}
+  - startSprite: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
